@@ -409,6 +409,8 @@ dialog::backdrop { background: #172b29b3; }
 }
 @media (prefers-reduced-motion: reduce) { .card, .control { transition: none; } }
 
+.author-credit{margin:10px 0;color:#637c70;font-size:11px;text-align:center;direction:ltr}
+.content .author-credit{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -419,6 +421,7 @@ dialog::backdrop { background: #172b29b3; }
   </div>
   <h2>هنحل أنهي مسألة؟</h2>
   <ol class="cards" id="cards"></ol>
+  <p class="author-credit"><span lang="en" dir="ltr">Made by Omar Elshazly</span></p>
   <noscript>شغّل JavaScript عشان تقدر تفتح المسائل وتتنقل بين الخطوات.</noscript>
 </main>
 <main class="problem-view" id="problemView" hidden>
@@ -448,6 +451,7 @@ dialog::backdrop { background: #172b29b3; }
         <button class="control" id="prev" type="button">السابق →</button>
       </div>
       <p class="source" id="source"></p>
+      <p class="author-credit"><span lang="en" dir="ltr">Made by Omar Elshazly</span></p>
     </section>
   </div>
 </main>

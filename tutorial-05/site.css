@@ -285,3 +285,6 @@
 @media (prefers-reduced-motion: reduce) {
   .problem-card, .solution button { transition: none; }
 }
+
+.author-credit { margin: 10px 0; color: #637c70; font-size: 11px; text-align: center; direction: ltr; }
+.solution .author-credit { margin: 0 0 6px; }
