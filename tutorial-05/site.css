@@ -260,3 +260,28 @@
     height: auto;
   }
 }
+
+
+/* Consistent, responsive controls */
+.problem-card {
+  min-height: 72px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.problem-card:hover {
+  transform: translateY(-2px);
+  border-color: #8cb5a1;
+  box-shadow: 0 8px 22px #25483e12;
+}
+.problem-card:active { transform: translateY(0); }
+.problem-number { background: #eaf3ee; color: #25483e; }
+.problem-arrow { color: #25483e; }
+.problem-label, .sheet-heading, .sheet-heading h1, .slide { min-width: 0; overflow-wrap: anywhere; }
+.solution button { transition: background-color .2s ease, transform .2s ease; }
+.solution button:active { transform: translateY(1px); }
+@media (max-width: 575px) {
+  .sheet-heading { padding: 24px; }
+  .sheet-nav a { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .problem-card, .solution button { transition: none; }
+}

@@ -1003,6 +1003,24 @@ bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
   .sheet-nav, .nav, .kb-hint, .header-actions { display: none !important; }
   .solution-view { height: auto; overflow: visible; }
 }
+
+/* Shared interface refinements */
+.sheet-shell, .sheet-heading, .problem-index, .primer, .primer-card { min-width: 0; }
+.sheet-heading h1, .sheet-heading p, .problem-label, .primer-card p { overflow-wrap: anywhere; }
+.primer-eq { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.problem-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.problem-card:hover { transform: translateY(-2px); border-color: #8cb5a1; box-shadow: 0 8px 22px #25483e12; }
+.problem-card:active { transform: translateY(0); }
+.problem-number { background: #eaf3ee; color: #25483e; }
+@media (max-width: 680px) {
+  .index-view { padding: 14px 14px 36px; }
+  .problem-grid > li:last-child:nth-child(odd) { grid-column: auto; }
+  .sheet-heading { padding: 24px; }
+  .problem-label .sub .nowrap { white-space: normal; }
+  .problem-card { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .problem-card { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -1011,21 +1029,17 @@ bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
 <main class="index-view" id="indexView">
   <div class="sheet-shell">
     <section class="sheet-heading">
-      <span class="sheet-kicker"><bdi>MEC 221 · Kinematics of Machines · <span class="nowrap">Tutorial #3</span></bdi></span>
+      
       <h1>تعالى نحل المراكز اللحظية سوا</h1>
-      <p>
-        شرح وحل كامل لمسائل شيت <bdi>3</bdi> (<bdi>Instantaneous Centers</bdi>) خطوة خطوة.
-        كل مسألة بترسم الميكانيزم، بترقّم الـlinks (الـground دايمًا رقم <bdi>1</bdi>)،
-        وبتبني مراكز <bdi>Kennedy</bdi> وأذرع السرعة قدامك، مع مراجعة مستقلة لكل رقم بطريقة السرعة النسبية.
-      </p>
+      <p>اختار مسألة، ونحدد المراكز اللحظية ونحسب السرعات خطوة خطوة.</p>
     </section>
 
     <section class="problem-index" aria-labelledby="indexTitle">
-      <h2 id="indexTitle">اختار المسألة اللي عايز تحلّها:</h2>
+      <h2 id="indexTitle">هنحل أنهي مسألة؟</h2>
       <ol class="problem-grid" id="problemGrid"></ol>
     </section>
 
-    <details class="primer" open>
+    <details class="primer">
       <summary>إزاي طريقة الـInstantaneous Center بتشتغل؟ (ملخص سريع قبل ما تبدأ)</summary>
       <div class="primer-grid">
         <div class="primer-card">
@@ -1057,7 +1071,7 @@ bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
 
     <p class="source-foot">
       المصادر: <bdi>Tutorial 3.pdf (1).pdf</bdi> (صفحتان، أشكال <bdi>Fig. 3-1</bdi> إلى <bdi>Fig. 3-5</bdi>) و<bdi>Lec3.pdf.pdf</bdi> (د. نور الضبع، جامعة الدلتا).
-      الأرقام كلها بنظام <bdi>0–9</bdi>، والملف شغال أوفلاين بالكامل بخط <bdi>IBM Plex</bdi> المدمج.
+      
     </p>
   </div>
 </main>
@@ -3008,8 +3022,7 @@ function buildIndex() {
       <span class="problem-number">${p.id}</span>
       <span class="problem-label">
         <strong>${p.ar}</strong>
-        <span class="sub"><bdi class="nowrap">${p.en}</bdi><span class="meta-sep">·</span><bdi class="nowrap">${p.fig}</bdi><span class="meta-sep">·</span><bdi class="nowrap">${p.page}</bdi><span class="meta-sep">·</span><span class="nowrap">${stepCount} خطوات</span></span>
-        <span class="problem-meta">${p.tags.map(t => `<span class="pill">${t}</span>`).join('')}</span>
+        <span class="sub"><bdi>${stepCount}</bdi> خطوات</span>
       </span>
       <span class="problem-arrow" aria-hidden="true">←</span>
     `;

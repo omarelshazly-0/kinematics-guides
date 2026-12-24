@@ -393,6 +393,22 @@ dialog::backdrop { background: #172b29b3; }
 @media (prefers-reduced-motion: reduce) {
   .demo-square { transition: none; }
 }
+
+/* Consistent, responsive controls */
+.card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-2px); border-color: #8cb5a1; box-shadow: 0 8px 22px #25483e12; }
+.card:active { transform: translateY(0); }
+.control { transition: background-color .2s ease, transform .2s ease; }
+.control:active { transform: translateY(1px); }
+.card, .problem-header, .slide { min-width: 0; }
+.slide h1, .slide p, .problem-name { overflow-wrap: anywhere; }
+@media (max-width: 570px) {
+  .card { min-height: 72px; }
+  .problem-header { flex-wrap: wrap; }
+  .top a, .control { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .control { transition: none; } }
+
 </style>
 </head>
 <body>
