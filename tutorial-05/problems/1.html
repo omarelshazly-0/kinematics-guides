@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نحل مسألة 1 | العجلة</title>
+<style>
+:root{--bg:#f4f5f7;--paper:#fff;--ink:#172334;--muted:#64748b;--border:#dce3eb;--navy:#172d48;--blue:#2563eb;--green:#087f5b;--red:#c24136;--purple:#7945c5;--orange:#bd680a;--teal:#067e91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--site-font);overflow:hidden}button{font:inherit;cursor:pointer}header{height:66px;padding:0 26px;display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-bottom:1px solid var(--border)}header strong{font-size:18px}header small{display:block;color:var(--muted);font-size:12px;direction:ltr;text-align:right} .header-actions{display:flex;gap:8px;align-items:center}.chip{border:1px solid var(--border);background:white;border-radius:8px;padding:8px 12px;color:var(--navy);font-weight:600}.chip:hover{background:#ebf2fa}.progress{height:4px;background:#e4e9ef}.progress div{height:100%;background:#2874cc;transition:width .22s}
+.workspace{height:calc(100dvh - 70px);display:grid;grid-template-columns:1fr 1fr;direction:ltr;min-height:0}
+.visual{direction:rtl;display:flex;flex-direction:column;padding:14px;gap:10px;min-width:0;min-height:0;border-right:1px solid var(--border)}
+.refs{display:flex;gap:10px;flex-shrink:0}.ref{width:50%;border:1px solid var(--border);background:white;border-radius:11px;overflow:hidden;min-width:0;flex:1}.ref[hidden]{display:none}.ref-head{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;font-size:12px;border-bottom:1px solid #eef1f5;font-weight:700}.ref-head span{font-size:10px;color:var(--green)}.ref .plot{height:126px}.ref .line{height:2px}.ref .tag{font-size:10px}.ref .point{width:6px;height:6px}.ref .arrow:after{border-left-width:6px;border-top-width:3px;border-bottom-width:3px}
+.main-card{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:white;border:1px solid var(--border);border-radius:12px}.plot-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);gap:8px}.plot-heading strong{font-size:15px}.plot-heading small{color:var(--muted);font-size:11px}.plot{position:relative;direction:ltr;overflow:hidden;background-color:#fbfcfe;background-image:linear-gradient(#dbe4ef66 1px,transparent 1px),linear-gradient(90deg,#dbe4ef66 1px,transparent 1px);background-size:20px 20px}.main-plot{flex:1;min-height:200px}.line{position:absolute;height:3px;border-radius:2px;background:var(--c);transform-origin:0 50%;z-index:2}.line.dash{height:1px;background:repeating-linear-gradient(90deg,var(--c) 0 7px,transparent 7px 12px);z-index:1}.line.arrow:after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:10px solid var(--c);border-top:5px solid transparent;border-bottom:5px solid transparent}.line.fresh{animation:draw .38s ease-out;box-shadow:0 0 0 1px #fff8}@keyframes draw{from{opacity:.2;scale:0 1}to{opacity:1;scale:1 1}}.point{width:9px;height:9px;border:2px solid white;background:var(--c);border-radius:50%;position:absolute;transform:translate(-50%,-50%);z-index:4;box-shadow:0 0 0 1px var(--c)}.tag{position:absolute;white-space:nowrap;font-family:var(--site-font);color:var(--c);font-size:13px;font-weight:650;background:#fbfcfeeb;padding:2px 4px;border-radius:4px;transform:translate(-50%,-50%);z-index:5}.point-tag{font-size:14px;font-weight:800}.slider{position:absolute;width:37px;height:24px;border:2px solid #64748b;background:#e4eaf1;transform:translate(-50%,-50%);border-radius:3px;z-index:1}.pivot{position:absolute;width:25px;height:20px;border-bottom:3px solid #64748b;background:linear-gradient(135deg,transparent 45%,#64748b 46%,#64748b 52%,transparent 53%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 45%,#64748b 46%,#64748b 52%,transparent 53%) right/50% 100% no-repeat;transform:translateX(-50%);z-index:1}.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--border);font:12px var(--site-font);direction:ltr;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--c);border-radius:2px;margin-right:5px}
+.content{direction:rtl;background:var(--paper);display:flex;flex-direction:column;min-height:0;min-width:0}.stages{display:flex;gap:5px;padding:13px 20px 0;flex-shrink:0}.stage{flex:1;font-size:12px;font-weight:600;background:#f2f5f8;border:1px solid transparent;padding:8px 4px;border-radius:6px;color:var(--muted)}.stage.current{color:#1d4ed8;background:#eaf2ff;border-color:#b7d1ff}.stage.done{color:var(--green);background:#eaf6ef}.slide{padding:28px 32px 16px;overflow:auto;flex:1;min-height:0}.counter{font-size:13px;font-weight:700;color:#2563eb;direction:rtl;margin-bottom:10px}.slide h1{font-size:clamp(24px,2.5vw,39px);line-height:1.32;margin:0 0 16px;letter-spacing:-.5px}.slide .body{font-size:clamp(16px,1.45vw,21px);line-height:1.8;margin:0 0 20px}.equation{direction:ltr;text-align:left;border:1px solid #dce6f0;background:#f3f7fc;padding:15px 16px;border-radius:8px;font:600 clamp(15px,1.4vw,22px)/1.55 var(--site-font);white-space:pre-line;overflow-wrap:anywhere;margin:15px 0 18px}.action{border-right:4px solid #2563eb;background:#eff6ff;padding:12px 14px;border-radius:8px;font-size:16px;line-height:1.7}.action b{display:block;color:#1c4c94;font-size:13px;margin-bottom:3px}.note{font-size:13px;line-height:1.65;color:#826014;background:#fff8e6;border:1px solid #f1dfad;border-radius:7px;padding:9px 12px;margin-top:14px}.nav{padding:14px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:9px;flex-shrink:0}.nav button{border:1px solid var(--border);padding:12px 17px;border-radius:8px;font-weight:700;background:white;color:var(--navy)}.nav button.primary{background:var(--navy);color:white;border-color:var(--navy);flex:1}.nav button:disabled{opacity:.38;cursor:default}.nav .number{color:var(--muted);font-size:13px;direction:ltr;white-space:nowrap}.source{font-size:11px;color:var(--muted);text-align:center;padding:0 12px 8px}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.results div{padding:12px;border:1px solid var(--border);border-radius:8px;background:#fafcff}.results small{display:block;color:var(--muted);font-size:13px}.results strong{display:block;direction:ltr;text-align:right;font-size:20px;color:var(--navy)}:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:850px){body{overflow:auto}header{height:auto;min-height:60px;padding:10px 12px}header strong{font-size:14px}header small{font-size:10px}.workspace{height:auto;min-height:calc(100dvh - 64px);display:flex;flex-direction:column}.visual{padding:9px;border-right:0;gap:7px}.ref .plot{height:100px}.main-plot{height:260px;flex:auto}.main-card{min-height:0}.content{min-height:370px}.slide{padding:20px 18px}.slide h1{font-size:26px}.slide .body{font-size:17px}.nav{position:sticky;bottom:0;background:white;z-index:10}.stages{padding:9px 12px 0}.legend{font-size:10px;gap:7px}.chip{font-size:12px;padding:6px 8px}.ref-head{font-size:10px}.ref-head span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="set-square.css">
+</head>
+<body class="solution">
+<nav class="sheet-nav" aria-label="التنقل بين مسائل شيت العجلة">
+  <a href="../index.html">كل المسائل</a>
+  <div class="sheet-problems">
+    <a href="1.html" aria-label="مسألة 1" aria-current="page">1</a>
+    <a href="2.html" aria-label="مسألة 2">2</a>
+    <a href="3.html" aria-label="مسألة 3">3</a>
+    <a href="4.html" aria-label="مسألة 4">4</a>
+  </div>
+</nav>
+<header><div><strong>مسألة <bdi>1</bdi></strong><small lang="en" dir="ltr">Slider-crank</small></div><div class="header-actions"><button class="chip" id="alpha" title="تغيير اتجاه العجلة الزاوية للكرنك">αCB: CW</button><button class="chip" id="restart">ابدأ من الأول</button></div></header>
+<div class="progress"><div id="progress"></div></div>
+<main class="workspace">
+<section class="visual" aria-label="الرسم المتدرج">
+<div class="refs" id="refs"><div class="ref" id="refM" hidden><div class="ref-head">Mechanism <span>✓ مرجع</span></div><div class="plot" id="miniM"></div></div><div class="ref" id="refV" hidden><div class="ref-head">Velocity diagram <span>✓ مرجع</span></div><div class="plot" id="miniV"></div></div></div>
+<div class="main-card"><div class="plot-heading"><strong id="plotTitle">Mechanism</strong><small id="scale">1 cm = 50 mm على الورق</small></div><div class="plot main-plot" id="mainPlot" role="img" aria-label="رسم الميكانيزم"><noscript><div style="position:relative;width:320px;height:160px;margin:20px auto;direction:ltr"><div style="position:absolute;left:15px;top:120px;width:290px;border-top:2px dashed #94a3b8"></div><div style="position:absolute;left:235px;top:120px;width:80px;height:3px;background:#2563eb;transform-origin:left;transform:rotate(-60deg)"></div><div style="position:absolute;left:45.22px;top:120px;width:240px;height:3px;background:#067e91;transform-origin:left;transform:rotate(-16.7787deg)"></div><span style="position:absolute;left:36px;top:124px">A</span><span style="position:absolute;left:230px;top:124px">C</span><span style="position:absolute;left:279px;top:35px">B</span><span style="position:absolute;left:199px;top:57px">G</span></div></noscript></div><div class="legend" id="legend"></div></div>
+</section>
+<section class="content">
+<div class="stages" id="stages"></div>
+<article class="slide" id="slide" aria-live="polite"></article>
+<div class="nav"><button class="primary" id="next">التالي ←</button><span class="number" id="number">1 / 25</span><button id="prev">→ السابق</button></div>
+<div class="source">ممكن تتنقل كمان بأسهم الكيبورد <bdi>← →</bdi></div>
+</section>
+</main>
+<dialog class="set-square-demo" id="setSquareDemo" aria-labelledby="demoTitle">
+  <form class="demo-header" method="dialog">
+    <h2 id="demoTitle">ننقل الاتجاه بالأرسطو إزاي؟</h2>
+    <button class="chip" type="submit">اقفل</button>
+  </form>
+  <div class="demo-board" id="demoBoard" data-step="1" dir="ltr" aria-hidden="true">
+    <span class="demo-ruler"></span>
+    <span class="demo-square"></span>
+    <span class="demo-crank"></span>
+    <span class="demo-vector"></span>
+    <span class="demo-point demo-c">C</span>
+    <span class="demo-point demo-b-crank">B</span>
+    <span class="demo-point demo-origin">o</span>
+    <span class="demo-point demo-b-velocity">b</span>
+  </div>
+  <div class="demo-explanation" aria-live="polite">
+    <h3 id="demoStepTitle"></h3>
+    <p id="demoStepText"></p>
+  </div>
+  <div class="demo-controls">
+    <button class="chip" id="demoBack" type="button">اللي فات →</button>
+    <button class="chip demo-primary" id="demoNext" type="button" autofocus></button>
+  </div>
+</dialog>
+<noscript><p style="padding:20px">فعّل JavaScript للتنقل بين خطوات الرسم. المعطيات: CB = 100 mm، AB = 300 mm، BG = 100 mm، ωCB = 75 rad/s clockwise. بافتراض αCB = 1200 rad/s² clockwise: vG = 6.61 m/s، ωAB = 13.06 rad/s CW، aG = 423.16 m/s²، αAB = 1853.5 rad/s² CW.</p></noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), C={ink:'#254766',blue:'#2563eb',green:'#087f5b',red:'#c24136',purple:'#7945c5',orange:'#bd680a',teal:'#067e91',gray:'#92a3b8'};
+const O=[0,0], B=[.05,.1*Math.sin(Math.PI/3)], A=[B[0]-Math.sqrt(.3*.3-B[1]*B[1]),0], d=[B[0]-A[0],B[1]], mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t), G=mix(A,B,2/3), Vb=[75*B[1],-75*B[0]], w=Vb[1]/d[0], Va=[Vb[0]+w*d[1],0], Vg=mix(Va,Vb,2/3), mag=v=>Math.hypot(...v), sub=(a,b)=>a.map((v,i)=>v-b[i]), add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,k)=>a.map(v=>v*k), f=(x,n=2)=>x.toFixed(n);
+let cw=true,index=0,steps=[];
+function data(){const al=cw?-1200:1200,n=mul(B,-(75**2)),t=[-al*B[1],al*B[0]],b=add(n,t),p=add(b,mul(d,w*w)),aa=p[1]/d[0],a=[p[0]+aa*d[1],0],g=mix(a,b,2/3);return{n,t,b,p,aa,a,g};}
+function build(){let {n,t,b,p,aa,a,g}=data(),ta=mag(sub(a,p)),dir=cw?'تحت يمين':'فوق شمال';steps=[
+['M',0,'بص على شكل المسألة','تعالى نمسك الرسم من الأول. C ثابتة وA بتتزحلق على خط أفقي. خلّينا نرسم الميكانيزم وبعدها نطلع السرعة والعجلة.','CB = 100 mm · AB = 300 mm\nBG = 100 mm · ωCB = 75 rad/s','اختار خط أفقي وحدد C عليه.'],
+['M',1,'ارسم الـCrank CB','الزاوية 120° محسوبة من الاتجاه الشمال، يعني 60° فوق الأفقي ناحية اليمين.','CB = 100 mm = 0.1 m\nScale: 1 cm = 50 mm → CB = 2 cm','بالمنقلة اعمل 60° من اليمين، وقيس 2 cm من C وحدد B.'],
+['M',2,'حدد النقطة A','A لازم تكون على المجرى الأفقي، وفي نفس الوقت المسافة بينها وبين B تساوي طول AB.','AB = 300 mm → 6 cm','افتح البرجل 6 cm من B وحدد التقاطع الشمال مع الأفقي. وصّل A بـ B.'],
+['M',3,'حدد G واحتفظ بالرسم','G تبعد 100 mm من B على نفس اللينك AB. يعني تبعد 200 mm من A.','BG = 100 mm → 2 cm\nAG / AB = 2/3','قيس 2 cm من B ناحية A وحط G. الرسم ده هيطلع فوق كمرجع في الخطوة الجاية.'],
+['V',0,'يلا نرسم السرعة','هنحتاج ωAB في حساب الـNormal بعد شوية، فعشان كده هنجيب السرعة الأول. C أصلاً ثابتة، فسرعتها صفر.','Scale: 1 cm = 2 m/s\nvB = ωCB × CB','حدد أصل السرعات o في مساحة مستقلة.'],
+['V',1,'هنرسم سرعة B فين؟','بص على B وهي بتلف حوالين C. سرعتها لحظتها عمودية على CB. وبما إن الكرنك بيلف مع عقارب الساعة، السهم هيطلع من o ناحية تحت يمين.','vB = 75 × 0.1 = 7.50 m/s\nob = 7.5 / 2 = 3.75 cm','انقل العمودي لحد o، وقيس \u20663.75\u00a0cm\u2069 ناحية تحت يمين عشان تحط النقطة b.'],
+['V',2,'ارسم اتجاه سرعة A','A سلايدر، سرعتها موازية لمجرى الحركة. لسه مش عارف مقدارها ولا اتجاهها النهائي.','vA ∥ slider path','من o ارسم خط أفقي إنشاء في الاتجاهين من غير سهم نهائي.'],
+['V',3,'ارسم اتجاه السرعة النسبية','A و B على لينك صلب. السرعة النسبية بينهم عمودية على AB؛ عشان كده نقدر نحدد a بالتقاطع.','vB = vA + vB/A\nvB/A ⟂ AB','انقل العمودي على AB بالأرسطو لحد b ومدّه في الاتجاهين.'],
+['V',4,'حدد a واقفل مثلث السرعة','تقاطع خط b العمودي على AB مع الأفقي من o هو a. كده المثلث اتقفل.','vA = oa × scale ≈ '+f(mag(Va))+' m/s\nvB/A = ab × scale ≈ '+f(mag(sub(Vb,Va)),3)+' m/s','وصل o → a و a → b. قيس ab: حوالي '+f(mag(sub(Vb,Va))/2)+' cm.'],
+['V',5,'احسب ωAB','الضلع ab يمثل سرعة B بالنسبة لـ A، مش السرعة الكلية لـ B. اقسم مقدار السرعة النسبية على طول اللينك الحقيقي بالمتر.','ωAB = vB/A / AB\n= '+f(mag(sub(Vb,Va)),3)+' / 0.3 = '+f(Math.abs(w))+' rad/s CW','احتفظ بقيمة ωAB؛ هنستعملها في رسم العجلة.'],
+['V',6,'حدد g على مخطط السرعة','G نقطة ثابتة على AB. مكان g في مخطط السرعة بنفس نسبة مكان G على اللينك الحقيقي.','bg / ba = BG / BA = 1/3\nbg ≈ '+f(mag(sub(Vb,Va))/6)+' cm','على ab قيس تلت المسافة من b ناحية a وحدد g.'],
+['V',7,'وصل o بـ g','طول og يمثل السرعة المطلقة للنقطة G. كده خلصت أول مطلوبين.','vG = og × 2 ≈ '+f(mag(Vg))+' m/s\nωAB = '+f(Math.abs(w))+' rad/s CW','قيس og ≈ '+f(mag(Vg)/2)+' cm. هنثبت مخطط السرعة فوق كمرجع.'],
+['A',0,'ابدأ مخطط العجلة','مخطط جديد بأصل جديد اسمه o. متخلطش مقاييس السرعة والعجلة. هنبدأ بعجلة B لأنها على كرنك معلوم.','Scale: 1 cm = 100 m/s²\naB = aB/Cⁿ + aB/Cᵗ','حدد o في مساحة جديدة.'],
+['A',1,'ارسم Normal بتاعة B','B بتلف حول مركز ثابت C، فالـNormal لازم تكون موازية للكرنك من B ناحية C (تحت شمال).','aB/Cⁿ = ωCB² × CB\n= 75² × 0.1 = 562.5 m/s²','من o ارسم موازي CB بطول 5.625 cm ناحية تحت شمال، وسمّي النهاية n.'],
+['A',2,'ارسم Tangential بتاعة B','الـTangential عمودية على CB؛ اتجاهها '+dir+' بناء على اتجاه αCB المختار فوق.','aB/Cᵗ = αCB × CB (magnitude)\n= 1200 × 0.1 = 120 m/s²','من n انقل عمودي CB بالأرسطو وارسم 1.2 cm وحدد b.'],
+['A',3,'وصل o بـ b','جمعنا المركبتين رأس بذيل. المتجه ob هو العجلة المطلقة للنقطة B. مش هتمسح المركبات، لكن هنستخدم b كنقطة بداية للخطوة الجاية.','aB = √(562.5² + 120²)\n= '+f(mag(b))+' m/s²','وصل o → b. طولها حوالي '+f(mag(b)/100)+' cm.'],
+['A',3,'اكتب معادلة A بالنسبة لـ B','بعد ما عرفت عجلة B، هتجيب A بالنسبة لها. على لينك صلب العجلة النسبية بتتقسم لمركبتين.','aA = aB + aA/Bⁿ + aA/Bᵗ','بداية الـNormal النسبية الجديدة من b، مش من o.'],
+['A',4,'ارسم Normal بتاعة A بالنسبة لـ B','هنا المرجع B، فالعجلة النسبية الـNormal للنقطة A تتجه من A ناحية B (فوق يمين)، مش العكس. استخدم ωAB اللي حسبناها قبل كده.','aA/Bⁿ = ωAB² × AB\n= '+f(Math.abs(w),3)+'² × 0.3 ≈ '+f(w*w*.3)+' m/s²','من b انقل موازي AB ناحية فوق يمين. قيس 0.511 cm وحدد p.'],
+['A',5,'ارسم اتجاه Tangential النسبية','مقدارها مجهول لأن αAB مجهولة. لكن اتجاهها على خط عمودي على AB.','aA/Bᵗ ⟂ AB','من p انقل العمودي على AB ومد الخط في الاتجاهين.'],
+['A',6,'ارسم اتجاه عجلة A','عجلة A المطلقة لازم تكون على المجرى الأفقي؛ زي السرعة، لكن مش لازم في نفس الاتجاه.','aA ∥ slider path','من o ارسم أفقي في الاتجاهين لحد ما يقابل خط p.'],
+['A',7,'حدد a واقفل الرسم','التقاطع بين الخطين هو a. السهم oa يمثل عجلة A المطلقة، والسهم pa هو الـTangential النسبية.','aA ≈ '+f(mag(a))+' m/s² ←\naA/Bᵗ ≈ '+f(ta)+' m/s²','وصل o → a و p → a. قيس pa ≈ '+f(ta/100)+' cm.'],
+['A',7,'احسب αAB','الـTangential النسبية هي اللي بتعتمد على العجلة الزاوية. اتجاه p → a يبين إن αAB clockwise.','αAB = aA/Bᵗ / AB\n= '+f(ta)+' / 0.3 = '+f(Math.abs(aa))+' rad/s² CW','اكتب النتيجة الثالثة من المطلوب، ومتستخدمش طول المخطط بدل طول اللينك الحقيقي.'],
+['A',8,'وصل a بـ b وحدد g','هنا هنستخدم نفس النسبة بتاعة G. الخط ab هو فرق العجلة الكلية بين النقطتين.','bg / ba = 1/3\nbg ≈ '+f(mag(sub(b,a))/300)+' cm','وصل a و b بخط إنشاء، وحدد g عند تلت المسافة من b ناحية a.'],
+['A',9,'وصل o بـ g','المتجه og هو العجلة المطلقة للنقطة G. باقي إنك تقيس طوله وتضرب في Scale العجلة.','aG = og × 100 ≈ '+f(mag(g))+' m/s²','قيس og ≈ '+f(mag(g)/100)+' cm. اتجاهها أسفل الشمال.'],
+['R',9,'اللي طلع معانا','كده طلعنا السرعة والعجلة اللي في السؤال. لو حابب تراجع رقم، بص على الرسم بتاعه قدامك.','','راجع ترتيب الحل: Velocity → B normal → B tangential → A/B normal → تقاطع → G.']
+];}
+function draw(el,kind,level,mini=false,active=true){
+ el.replaceChildren();const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ let bounds=kind==='M'?[-.29,.095,-.065,.145]:kind==='V'?[-1,8,-4.9,1.5]:[-650,120,-635,100];
+ let [x0,x1,y0,y1]=bounds, pad=mini?12:30,s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)), tx=(W-s*(x1-x0))/2-s*x0,ty=(H-s*(y1-y0))/2+s*y1;
+ const xy=p=>[tx+s*p[0],ty-s*p[1]];
+ const elmt=(cl,p,color)=>{const e=document.createElement('div');e.className=cl;const [x,y]=xy(p);e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--c',color||C.ink);el.append(e);return e};
+ const tag=(p,label,col=C.ink,dx=0,dy=0,point=false)=>{const e=elmt('tag'+(point?' point-tag':''),p,col);e.style.left=(parseFloat(e.style.left)+dx)+'px';e.style.top=(parseFloat(e.style.top)+dy)+'px';e.textContent=label;};
+ const point=(p,label,col=C.ink,dx=0,dy=-15)=>{elmt('point',p,col);tag(p,label,col,dx,dy,true)};
+ const line=(a,b,col=C.ink,opt={})=>{const z=elmt('line'+(opt.dash?' dash':'')+(opt.arrow?' arrow':'')+(opt.fresh&&active&&!mini?' fresh':''),a,col),[ax,ay]=xy(a),[bx,by]=xy(b);z.style.width=Math.hypot(bx-ax,by-ay)+'px';z.style.transform='translateY(-50%) rotate('+Math.atan2(by-ay,bx-ax)+'rad)';if(opt.label&&!mini)tag(mix(a,b,opt.pos??.5),opt.label,col,opt.dx||0,opt.dy||0)};
+ const guide=(center,dir,len,col=C.gray,fresh=false)=>{let u=mul(dir,len/mag(dir));line(sub(center,u),add(center,u),col,{dash:true,fresh})};
+ if(kind==='M'){
+   line([-.28,0],[.085,0],C.gray,{dash:true,fresh:level===0});elmt('pivot',O);point(O,'C',C.ink,0,19);
+   if(level>=1){line(O,B,C.blue,{label:'100 mm',dx:26,dy:-2,fresh:level===1});point(B,'B',C.blue,12,-11);if(!mini)tag([-.037,.018],'120°',C.ink,0,-6);}
+   if(level>=2){elmt('slider',A);line(A,B,C.teal,{label:'300 mm',dy:19,fresh:level===2});point(A,'A',C.ink,-11,-17);}
+   if(level>=3){point(G,'G',C.orange,0,-16);if(!mini)tag(mix(G,B,.45),'BG = 100 mm',C.orange,0,-20);}
+ }else if(kind==='V'){
+   point(O,'o',C.ink,-11,-13);
+   if(level>=2)guide(O,[1,0],7.4,C.gray,level===2);
+   if(level>=3)guide(Vb,[-d[1],d[0]],4.9,C.gray,level===3);
+   if(level>=1){line(O,Vb,C.blue,{arrow:true,label:'7.50',dx:-6,dy:17,fresh:level===1});point(Vb,'b',C.blue,13,10);}
+   if(level>=4){line(O,Va,C.green,{arrow:true,label:'vA',dy:-15,fresh:level===4});line(Va,Vb,C.purple,{arrow:true,label:'vB/A',dx:22,dy:0,fresh:level===4});point(Va,'a',C.green,5,-15);}
+   if(level>=6)point(Vg,'g',C.orange,13,-7);
+   if(level>=7)line(O,Vg,C.orange,{arrow:true,label:'vG',dy:-16,fresh:level===7});
+ }else{
+   const {n,b,p,a,g}=data();
+   if(level>=5)guide(p,[-d[1],d[0]],650,C.gray,level===5);
+   if(level>=6)guide(O,[1,0],620,C.gray,level===6);
+   point(O,'o',C.ink,9,-15);
+   if(level>=1){line(O,n,C.red,{arrow:true,label:'562.5',dx:-40,dy:-26,fresh:level===1});point(n,'n',C.red,-13,17);}
+   if(level>=2){line(n,b,C.purple,{arrow:true,label:'120',dy:19,fresh:level===2});point(b,'b',C.blue,11,15);}
+   if(level>=3)line(O,b,C.blue,{arrow:true,label:'aB',dx:19,dy:1,fresh:level===3});
+   if(level>=4){line(b,p,C.red,{arrow:true,label:'51.14',dx:43,dy:-23,fresh:level===4});point(p,'p',C.red,16,-8);}
+   if(level>=7){line(p,a,C.purple,{arrow:true,label:'aA/Bᵗ',dx:-22,fresh:level===7});line(O,a,C.green,{arrow:true,label:'aA',dy:-17,fresh:level===7});point(a,'a',C.green,-11,-14);}
+   if(level>=8){line(a,b,C.gray,{dash:true,fresh:level===8});point(g,'g',C.orange,-14,1);}
+   if(level>=9)line(O,g,C.orange,{arrow:true,label:'aG',dx:15,dy:-11,fresh:level===9});
+ }
+}
+const stages=[['M','الميكانيزم',0],['V','السرعة',4],['A','العجلة',12],['R','النتائج',24]];
+function charts(active=true){let [k,l]=steps[index];let main=k==='R'?'A':k;$('refM').hidden=index<4;$('refV').hidden=index<12;if(index>=4)draw($('miniM'),'M',3,true,false);if(index>=12)draw($('miniV'),'V',7,true,false);draw($('mainPlot'),main,l,false,active);}
+function render(active=true){let [k,l,title,body,eq,action]=steps[index];const z=data();$('alpha').textContent='αCB: '+(cw?'CW':'CCW');$('number').textContent=(index+1)+' / '+steps.length;$('progress').style.width=100*(index+1)/steps.length+'%';$('prev').disabled=index===0;$('next').textContent=index===steps.length-1?'إعادة الحل ↻':'التالي ←';
+ $('stages').replaceChildren();let j=stages.findIndex(x=>x[0]===k);stages.forEach(([id,name,start],i)=>{let button=document.createElement('button');button.className='stage '+(i===j?'current':i<j?'done':'');button.textContent=name;button.onclick=()=>go(start);$('stages').append(button)});
+ $('plotTitle').textContent=k==='M'?'Mechanism':k==='V'?'Velocity polygon':'Acceleration polygon';$('scale').textContent=k==='M'?'1 cm = 50 mm':k==='V'?'1 cm = 2 m/s':'1 cm = 100 m/s²';
+ $('mainPlot').setAttribute('aria-label',$('plotTitle').textContent+' — '+title);
+ const legend=k==='M'?[['blue','Crank CB'],['teal','Connecting rod AB'],['orange','Point G']]:k==='V'?[['blue','vB'],['green','vA'],['purple','Relative velocity'],['orange','vG']]:[['red','Normal'],['purple','Tangential'],['blue','aB'],['green','aA'],['orange','aG']];
+ $('legend').replaceChildren();legend.forEach(([c,n])=>{let s=document.createElement('span');s.style.setProperty('--c',C[c]);s.textContent=n;$('legend').append(s)});
+ let slide=$('slide');slide.replaceChildren();function block(tag,cls,txt){let e=document.createElement(tag);e.className=cls;e.textContent=txt;slide.append(e);return e}
+ block('div','counter','الخطوة '+(index+1)+' من '+steps.length);block('h1','',title);block('p','body',body);
+ if(eq)block('div','equation',eq);
+ if(k==='R'){const r=block('div','results','');[['سرعة G',f(mag(Vg))+' m/s'],['السرعة الزاوية AB',f(Math.abs(w))+' rad/s CW'],['عجلة G',f(mag(z.g))+' m/s²'],['العجلة الزاوية AB',f(Math.abs(z.aa))+' rad/s² CW']].forEach(([a,b])=>{const d=document.createElement('div'),s=document.createElement('small'),b1=document.createElement('strong');s.textContent=a;b1.textContent=b;d.append(s,b1);r.append(d)})}
+ let a=block('div','action','');let b=document.createElement('b');b.textContent='على ورقتك';a.append(b,document.createTextNode(action));
+ if(k==='V'&&l===1){
+   const demoButton=document.createElement('button');
+   demoButton.className='chip demo-launch';
+   demoButton.type='button';
+   demoButton.textContent='ورّيني حركة الأرسطو';
+   demoButton.addEventListener('click',()=>{
+     showDemoStep(0);
+     $('setSquareDemo').showModal();
+   });
+   a.append(demoButton);
+ }
+ if(index===0||index===12||index===14||k==='R')block('div','note','السؤال يحدد اتجاه دوران الكرنك CW، لكنه لا يذكر اتجاه αCB صراحةً. الاختيار الحالي: '+(cw?'CW (افتراض زيادة السرعة)':'CCW (افتراض نقص السرعة)')+'. تقدر تغيّره من الزر اللي فوق. استخدم المقاييس دي على الورقة.');
+ slide.scrollTop=0;charts(active);
+}
+function go(n){index=Math.max(0,Math.min(steps.length-1,n));render();if(innerWidth<=850)window.scrollTo({top:0,behavior:'instant'});}
+$('next').onclick=()=>go(index===steps.length-1?0:index+1);$('prev').onclick=()=>go(index-1);$('restart').onclick=()=>go(0);$('alpha').onclick=()=>{cw=!cw;build();render();};
+document.addEventListener('keydown',e=>{if($('setSquareDemo').open)return;if(e.key==='ArrowLeft'){e.preventDefault();go(index+1)}if(e.key==='ArrowRight'){e.preventDefault();go(index-1)}if(e.key==='Home'){e.preventDefault();go(0)}if(e.key==='End'){e.preventDefault();go(steps.length-1)}});
+
+const demoSteps=[
+  ['ظبّط الأرسطو على الكرنك','خلّي ضلع من ضلعي الزاوية القائمة ماشي مع CB. سنّد المسطرة على الضلع المائل الطويل من تحت وامسكها مكانها.','زحلق الأرسطو ←'],
+  ['زحلق الأرسطو لحد o','المسطرة ثابتة، والأرسطو بس هو اللي بيتزحلق من غير ما يلف. وقّف لما الضلع التاني يعدّي على o.','ارسم السهم ←'],
+  ['ارسم من o ناحية تحت يمين','امشِ بالقلم على الضلع التاني. الاتجاه ده عمودي على CB. على الورقة قيس \u20663.75\u00a0cm\u2069 من o وسمّي النهاية b.','جرّب تاني ↻'],
+];
+let demoStep=0;
+function showDemoStep(step){
+  demoStep=step;
+  const [title,description,nextLabel]=demoSteps[step];
+  $('demoBoard').dataset.step=String(step+1);
+  $('demoStepTitle').textContent='الخطوة '+(step+1)+' من '+demoSteps.length+' · '+title;
+  $('demoStepText').textContent=description;
+  $('demoBack').disabled=step===0;
+  $('demoNext').textContent=nextLabel;
+}
+$('demoBack').addEventListener('click',()=>showDemoStep(demoStep-1));
+$('demoNext').addEventListener('click',()=>showDemoStep((demoStep+1)%demoSteps.length));
+build();
+if(location.hash==='#aristo')index=steps.findIndex(([phase,level])=>phase==='V'&&level===1);
+render();let ro=new ResizeObserver(()=>charts(false));ro.observe($('mainPlot'));ro.observe($('miniM'));ro.observe($('miniV'));
+</script></body></html>
