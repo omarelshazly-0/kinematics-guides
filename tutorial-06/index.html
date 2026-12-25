@@ -140,6 +140,67 @@ label(svg,X(0)-8,base+16,'0');label(svg,X(360),base+16,'360°','end');label(svg,
 if(level>=1) b.slice(1,-1).forEach(t=>{svgline(svg,[X(t),top],[X(t),base],'#c2d3c8',true);label(svg,X(t),base+16,t+'°','middle')});
 if(level>=2) {let ends=level===2?b[1]:level===3?b[2]:level===4?b[3]:360;let points=[];for(let i=0;i<=ends;i+=1)points.push([X(i),Y(motion(i,p)[0])]);if(ends%1)points.push([X(ends),Y(motion(ends,p)[0])]);path(svg,points,'#2576bf',3);if(level>=2)label(svg,X(b[1]/2),top-14,'Rise','middle');if(level>=3)label(svg,X((b[1]+b[2])/2),top-14,'Dwell','middle');if(level>=4)label(svg,X((b[2]+b[3])/2),top-14,'Return','middle')}
 }
+
+function drawShmConstruction(svg,level){
+  svg.replaceChildren();
+  const x0=115, dx=330/360, top=110, bottom=270, mid=(top+bottom)/2, r=(bottom-top)/2;
+  const X=t=>x0+t*dx;
+  svgline(svg,[x0,top-12],[x0,bottom],'#335647',false,1.5);
+  svgline(svg,[x0,bottom],[X(360),bottom],'#335647',false,1.5);
+  label(svg,10,top+4,'50 mm');
+  for(const t of [0,120,150,210,360]){
+    if(t!==0)svgline(svg,[X(t),top],[X(t),bottom],'#c2d3c8',true);
+    label(svg,X(t),bottom+18,t+'°','middle');
+  }
+  if(level>=1){
+    const arc=Array.from({length:91},(_,i)=>{const a=Math.PI*i/90;return [x0-r*Math.sin(a),bottom-r*(1-Math.cos(a))]});
+    path(svg,arc,'#566d60',2);
+    svg.append(el('circle',{cx:x0,cy:mid,r:2.5,fill:'#25483e'}));
+    label(svg,x0+8,mid-8,'O');
+  }
+  if(level>=2){
+    for(let i=0;i<=6;i++){
+      const a=Math.PI*i/6, q=[x0-r*Math.sin(a),bottom-r*(1-Math.cos(a))];
+      svgline(svg,[x0,mid],q,'#a8bbb0',false,1);
+      svg.append(el('circle',{cx:q[0],cy:q[1],r:2.5,fill:'#c77727'}));
+      label(svg,q[0]-6,q[1]+4,''+i,'end');
+    }
+  }
+  if(level>=3){
+    for(let i=1;i<6;i++)svgline(svg,[X(i*20),top],[X(i*20),bottom],'#c2d3c8',true);
+  }
+  const risePoints=[];
+  for(let i=0;i<=6;i++){
+    const y=bottom-r*(1-Math.cos(Math.PI*i/6)), q=[X(i*20),y];
+    risePoints.push(q);
+    if(i>0&&i<6&&level>=3+i){
+      const left=x0-r*Math.sin(Math.PI*i/6);
+      svgline(svg,[left,y],q,'#c77727',true,1.3);
+      svg.append(el('circle',{cx:q[0],cy:q[1],r:4,fill:'#c77727'}));
+      label(svg,q[0],q[1]-9,''+i,'middle');
+    }
+  }
+  if(level>=9){
+    const smooth=Array.from({length:121},(_,i)=>[X(i),bottom-r*(1-Math.cos(Math.PI*i/120))]);
+    path(svg,smooth,'#2576bf',3);
+  }
+  if(level>=10)svgline(svg,[X(120),top],[X(150),top],'#2576bf',false,3);
+  if(level>=11)for(let i=1;i<6;i++)svgline(svg,[X(150+i*10),top],[X(150+i*10),bottom],'#c2d3c8',true);
+  if(level>=12){
+    for(let i=1;i<=5;i++){
+      if(level<11+i)continue;
+      const y=top+r*(1-Math.cos(Math.PI*i/6)), x=X(150+i*10);
+      svgline(svg,[x0-r*Math.sin(Math.PI*i/6),y],[x,y],'#c77727',true,1.3);
+      svg.append(el('circle',{cx:x,cy:y,r:4,fill:'#c77727'}));
+      label(svg,x,y-9,''+i,'middle');
+    }
+  }
+  if(level>=17){
+    const smooth=Array.from({length:61},(_,i)=>[X(150+i),top+r*(1-Math.cos(Math.PI*i/60))]);
+    path(svg,smooth,'#2576bf',3);
+  }
+  if(level>=18)svgline(svg,[X(210),bottom],[X(360),bottom],'#2576bf',false,3);
+}
 function drawProfile(svg,p,e,level){svg.replaceChildren();let M=q=>[250+q[0]*1.65,200-q[1]*1.65];let c=M([0,0]);svg.append(el('circle',{cx:c[0],cy:c[1],r:p.base*1.65,fill:'none',stroke:'#9eb2a5','stroke-dasharray':'5 4'}));if(p.roller)svg.append(el('circle',{cx:c[0],cy:c[1],r:(p.base+p.roller)*1.65,fill:'none',stroke:'#b9cbbf','stroke-dasharray':'2 5'}));if(e)svg.append(el('circle',{cx:c[0],cy:c[1],r:e*1.65,fill:'none',stroke:'#d5a83a','stroke-dasharray':'4 4'}));svg.append(el('circle',{cx:c[0],cy:c[1],r:3,fill:'#25483e'}));label(svg,c[0]+8,c[1]+17,'O');
 let angles=[0,...Array.from({length:6},(_,i)=>p.rise*(i+1)/6),p.rise+p.dwell,...Array.from({length:6},(_,i)=>p.rise+p.dwell+p.ret*(i+1)/6),p.rise+p.dwell+p.ret,360];angles=[...new Set(angles)];if(level>=1)angles.forEach(t=>{let a=rad(t),p0=[e*Math.cos(a),e*Math.sin(a)],v=[-Math.sin(a),Math.cos(a)],length=p.base+p.roller+p.lift+12;svgline(svg,M(p0),M([p0[0]+length*v[0],p0[1]+length*v[1]]),'#c0cec4',true)});
 if(level>=2)angles.forEach(t=>{if(level===2&&t>p.rise)return;const start=Math.sqrt((p.base+p.roller)**2-e*e),a=rad(t),z=[e*Math.cos(a)-start*Math.sin(a),e*Math.sin(a)+start*Math.cos(a)],q=center(t,p,e);svgline(svg,M(z),M(q),t<=p.rise?'#238558':'#c77727',false,2);let v=M(q);svg.append(el('circle',{cx:v[0],cy:v[1],r:3,fill:'#c77727'}))});
@@ -151,10 +212,26 @@ function makeSteps(p,n){const b=boundaries(p),isRoll=!!p.roller;let a=[];const a
 add('intro','نقرأ المطلوب','عندنا '+(isRoll?'roller follower بيتحرك بحركة SHM':'knife-edge follower بيتحرك بسرعة منتظمة')+'. هنبدأ بتقسيم الدورة وبعدها ننقل الإزاحات لرسم الكامة.','Lift = '+p.lift+' mm   ·   Base radius = '+p.base+' mm\nRise '+p.rise+'°   ·   Dwell '+p.dwell+'°   ·   Return '+p.ret+'°','اكتب المعطيات وحدد مركز الكامة O.','diagram',0);
 add('diagram','نرسم محاور الإزاحة','المحور الأفقي زاوية دوران الكامة، والرأسي إزاحة التابع.','0° → 360°   ·   s = 0 → '+p.lift+' mm','على الورقة اختار مقياس زوايا ومقياس إزاحة مناسبين.','diagram',0);
 add('diagram','نقسم الدورة','كل حد هنا بيفصل حركة عن اللي بعدها.','0° → '+b[1]+'° → '+b[2]+'° → '+b[3]+'° → 360°','حدد الزوايا على المحور وارسم خطوط إنشاء رأسية خفيفة.','diagram',1);
-add('diagram','نرسم الصعود','التابع بيطلع من الصفر لحد '+p.lift+' mm خلال أول '+p.rise+'°. '+(isRoll?'في SHM استخدم نصف دائرة لتقسيم الإزاحة.':'السرعة منتظمة، فالإزاحة خط مستقيم.'),isRoll?'s = h/2 × (1 − cos(πθ/β))':'s = h × θ / β','قسم زاوية الصعود 6 أقسام متساوية وحدد الإزاحة المقابلة لكل قسم.','diagram',2);
-add('diagram','فترة الثبات العليا','التابع عند أقصى ارتفاع ومكانه ما بيتغيرش طول الـdwell.','s = '+p.lift+' mm','من نهاية الصعود ارسم خط أفقي لحد '+b[2]+'°.','diagram',3);
-add('diagram','نرسم الرجوع','الرجوع يبدأ من '+p.lift+' mm ويوصل للصفر عند '+b[3]+'°.','Return = '+p.ret+'°','قسم الرجوع 6 أقسام متساوية وانقل الإزاحات بنفس قانون الحركة.','diagram',4);
-add('diagram','نكمل الدورة','بعد الرجوع التابع بيفضل عند الصفر لباقي اللفة.','Lower dwell = 360 − '+b[3]+' = '+(360-b[3])+'°','ارسم خط أفقي عند الصفر لحد 360°.','diagram',5);
+if(isRoll){
+  add('diagram','نحدد قطر نص الدايرة','نص الدايرة أداة إنشاء عشان نطلع إزاحات الـSHM من غير حساب كل نقطة. قطرها هو طول المشوار كله.','Lift = 50 mm  ·  paper: 5 cm','اختار مقياس 1 cm = 10 mm للإزاحة. ارسم قطر رأسي طوله 5 cm وحدد منتصفه O.','shm',0);
+  add('diagram','نرسم نص الدايرة','القطر يمتد من إزاحة صفر لحد إزاحة 50 mm. هنرسم نص الدايرة ناحية الشمال عشان نسيب مكان للمنحنى.','Diameter = 50 mm  ·  radius = 25 mm','افتح البرجل 2.5 cm وحط سنه في منتصف القطر O، وارسم نص دايرة على شمال القطر.','shm',1);
+  add('diagram','نقسم نص الدايرة بالتساوي','هنقسم زاوية نص الدايرة 180° إلى 6 أجزاء زاوية متساوية، ونرقمها من أسفل لأعلى.','180° ÷ 6 = 30°','حط المنقلة في O، وعلّم كل 30° من نص القطر المتجه لأسفل. وصل العلامات بالمركز ورقّم من 0 إلى 6.','shm',2);
+  add('diagram','نقسم الصعود على المحور','كل جزء في نص الدايرة يقابله جزء في زاوية صعود الكامة.','120° ÷ 6 = 20°','قسم فترة الصعود 6 أقسام كل قسم 20°، وارسم خطوط رأسية خفيفة عند العلامات.','shm',3);
+  const riseHeights=['3.35','12.50','25.00','37.50','46.65'];
+  for(let i=1;i<=5;i++)add('diagram','ننقل نقطة الصعود '+i,'اسحب أفقيًا من نقطة نص الدايرة رقم '+i+' لحد الخط الرأسي رقم '+i+' في فترة الصعود. التقاطع هو النقطة '+i+' على المنحنى.','θ = '+(i*20)+'°  ·  s ≈ '+riseHeights[i-1]+' mm','بالأرسطو انقل خط أفقي من النقطة '+i+'، وحط علامة عند تقاطعه مع تقسيمة '+(i*20)+'°.','shm',3+i);
+  add('diagram','نوصل نقاط الصعود','النقط من 0 لـ6 بتدي منحنى الـSHM. الميل بيبدأ صفر ويزيد ثم يرجع صفر.','0° → 120°  ·  s: 0 → 50 mm','وصل النقط بمنحنى ناعم من غير زوايا حادة.','shm',9);
+  add('diagram','نرسم الثبات العلوي','بعد الصعود التابع بيفضل عند ارتفاعه لمدة 30°.','120° → 150°  ·  s = 50 mm','مد خط أفقي من نهاية الصعود لحد 150°.','shm',10);
+  add('diagram','نقسم فترة الرجوع','الرجوع مدته 60°، وهنقسمها لنفس عدد أجزاء نص الدايرة.','60° ÷ 6 = 10°','قسم الفترة من 150° لـ210° إلى 6 أجزاء كل جزء 10°، وارسم خطوط رأسية خفيفة.','shm',11);
+  const returnHeights=['46.65','37.50','25.00','12.50','3.35'];
+  for(let i=1;i<=5;i++)add('diagram','ننقل نقطة الرجوع '+i,'المرة دي ابدأ العد من أعلى نص الدايرة لأسفل. انقل ارتفاع النقطة '+i+' إلى الخط الرأسي رقم '+i+' في فترة الرجوع.','θ = '+(150+i*10)+'°  ·  s ≈ '+returnHeights[i-1]+' mm','انقل الأفقي بالأرسطو من النقطة '+(6-i)+' في ترقيم الصعود إلى تقسيمة '+(150+i*10)+'°.','shm',11+i);
+  add('diagram','نوصل نقاط الرجوع','المنحنى بينزل بنعومة من 50 mm إلى الصفر.','150° → 210°  ·  s: 50 → 0 mm','وصل نقاط الرجوع بمنحنى ناعم.','shm',17);
+  add('diagram','نكمل فترة الثبات الأخيرة','بعد الرجوع التابع بيفضل عند الصفر حتى نهاية الدورة.','210° → 360°  ·  dwell = 150°','مد خط أفقي عند الصفر لحد 360°. احتفظ بالمخطط لنقل الإزاحات لرسم الكامة.','shm',18);
+}else{
+  add('diagram','نرسم الصعود','التابع بيطلع من الصفر لحد '+p.lift+' mm خلال أول '+p.rise+'°. السرعة منتظمة، فالإزاحة خط مستقيم.','s = h × θ / β','قسم زاوية الصعود 6 أقسام متساوية وحدد الإزاحة المقابلة لكل قسم.','diagram',2);
+  add('diagram','فترة الثبات العليا','التابع عند أقصى ارتفاع ومكانه ما بيتغيرش طول الـdwell.','s = '+p.lift+' mm','من نهاية الصعود ارسم خط أفقي لحد '+b[2]+'°.','diagram',3);
+  add('diagram','نرسم الرجوع','الرجوع يبدأ من '+p.lift+' mm ويوصل للصفر عند '+b[3]+'°.','Return = '+p.ret+'°','قسم الرجوع 6 أقسام متساوية وانقل الإزاحات بنفس قانون الحركة.','diagram',4);
+  add('diagram','نكمل الدورة','بعد الرجوع التابع بيفضل عند الصفر لباقي اللفة.','Lower dwell = 360 − '+b[3]+' = '+(360-b[3])+'°','ارسم خط أفقي عند الصفر لحد 360°.','diagram',5);
+}
 for(const e of [0,p.offset]){let phase=e?'offset':'radial',name=e?'الـoffset':'المحور المركزي';add(phase,'نبدأ '+name,'ارسم دائرة الأساس '+(e?'ودائرة الـoffset. خط حركة التابع يماس دائرة الـoffset.':'وخلّي خط حركة التابع يعدّي على O.')+(isRoll?' نقطة التتبع هنا مركز الـroller، ودائرة بدايته نصف قطرها مجموع نصف قطري الأساس والبكرة.':''),'Base radius = '+p.base+' mm'+(isRoll?'\nPrime circle radius = '+(p.base+p.roller)+' mm':'')+(e?'\nOffset = '+e+' mm':''),'ارسم الدواير بالبرجل. استخدم مقياس 1 cm = 10 mm على الورق.','profile',0,e);
 add(phase,'نقسم حول المركز','بنثبت الكامة تخيليًا وندور خطوط حركة التابع عكس اتجاه دوران الكامة.','Rise '+p.rise+'° · Dwell '+p.dwell+'° · Return '+p.ret+'°','قسم الزوايا بالمنقلة، وارسم خطوط حركة التابع في مواضعها.','profile',1,e);
 add(phase,'ننقل الصعود نقطة نقطة','كل نقطة من مخطط الإزاحة بتتنقل على خط الحركة المقابل لها، من تقاطعه مع دائرة البداية.','s₁, s₂, … من مخطط الإزاحة','ابدأ من أول تقسيمة. قيس إزاحتها وانقلها على خط التابع في نفس التقسيمة، وكرر للست نقاط.','profile',2,e);
@@ -173,7 +250,7 @@ if(idx===0&&current<3)block('div','note','السؤال لا يحدد اتجاه 
 if(idx===0&&current===3)block('div','note','الشيت حدد دوران CW ولم يحدد جهة الـoffset. هنا افترضناه ناحية اليمين. رسم السطح الرقمي يعتمد الغلاف الداخلي لدوائر البكرة.');
 if(s.phase==='results'&&p.roller)block('div','note','منطقة الرجوع حادة بالنسبة لنصف قطر البكرة، وقد تظهر ظاهرة undercut. الغلاف الداخلي المعروض يوضح السطح الممكن هندسيًا، وراجع التماس عند تصنيع الكامة.');
 $('reference').hidden=!['radial','offset','sva','results'].includes(s.phase);if(!$('reference').hidden)drawDiagram($('mini'),p,5,true);
-$('plotTitle').textContent=s.view==='diagram'?'Displacement diagram':s.view==='profile'?'Cam construction':'Motion diagram';$('scaleText').textContent=s.view==='profile'?'رسم توضيحي':'زاوية الكامة';if(s.view==='diagram')drawDiagram($('plot'),p,s.level);else if(s.view==='profile')drawProfile($('plot'),p,s.offset,s.level);else drawSVA($('plot'),p,s.level);slide.scrollTop=0}
+$('plotTitle').textContent=(s.view==='diagram'||s.view==='shm')?'Displacement diagram':s.view==='profile'?'Cam construction':'Motion diagram';$('scaleText').textContent=s.view==='profile'?'رسم توضيحي':'زاوية الكامة';if(s.view==='shm')drawShmConstruction($('plot'),s.level);else if(s.view==='diagram')drawDiagram($('plot'),p,s.level);else if(s.view==='profile')drawProfile($('plot'),p,s.offset,s.level);else drawSVA($('plot'),p,s.level);slide.scrollTop=0}
 [1,2,3].forEach(n=>{let b=document.createElement('button');b.className='card';b.innerHTML='<span class="num">'+n+'</span><span><strong>مسألة '+n+'</strong><small>'+(n===3?'Roller · SHM':'Knife-edge · Uniform velocity')+'</small></span>';b.onclick=()=>{location.hash='p'+n;open(n)};$('cards').append(b)});
 $('homeBtn').onclick=()=>{location.hash='';$('solution').hidden=true;$('home').hidden=false;window.scrollTo(0,0)};$('next').onclick=()=>{idx=(idx+1)%steps.length;render()};$('prev').onclick=()=>{idx=Math.max(0,idx-1);render()};$('restart').onclick=()=>{idx=0;render()};document.addEventListener('keydown',e=>{if($('solution').hidden)return;if(e.target.closest('button,input,select,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'){e.preventDefault();$('next').click()}if(e.key==='ArrowRight'&&idx>0){e.preventDefault();$('prev').click()}});const found=location.hash.match(/^#p([123])$/);if(found)open(+found[1]);
 </script></body></html>
